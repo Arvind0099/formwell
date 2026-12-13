@@ -1,0 +1,6 @@
+<!doctype html>
+<!-- Source for the PNG app icons. scripts/render-images.mjs renders it at each size via ?size=N. -->
+<html><head><meta charset="utf-8"><style>html, body { margin: 0; overflow: hidden; background: transparent; } svg { display: block; }</style></head>
+<body><svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16171a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#3ccf91" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<script>const s = Number(new URLSearchParams(location.search).get('size')) || 512; const el = document.getElementById('icon'); el.setAttribute('width', s); el.setAttribute('height', s);</script>
+</body></html>

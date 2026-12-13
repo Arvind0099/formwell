@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development. In production set each with: wrangler secret put NAME
+RESEND_API_KEY=
+EMAIL_FROM="Formwell <notifications@yourdomain.com>"
+IP_SALT=change-me-to-a-long-random-string
+LEMONSQUEEZY_WEBHOOK_SECRET=
+LS_CHECKOUT_PRO=https://yourstore.lemonsqueezy.com/buy/xxxxxxxx
+LS_CHECKOUT_BUSINESS=https://yourstore.lemonsqueezy.com/buy/yyyyyyyy
+LS_VARIANT_PRO=
+LS_VARIANT_BUSINESS=

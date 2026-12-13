@@ -1,0 +1,9 @@
+{
+  "name": "Formwell",
+  "siteUrl": "https://formwell.arvind.eu.org",
+  "tagline": "The form backend for static sites",
+  "description": "Point any HTML form at one URL. Formwell emails you every submission, filters spam with AI, keeps a searchable inbox and sends signed webhooks. Free plan, no server needed.",
+  "supportEmail": "",
+  "twitter": "",
+  "themeColor": "#faf9f6"
+}

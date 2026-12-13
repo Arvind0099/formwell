@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro contact form for static sites — Formwell</title>
+<meta name="description" content="Add a contact form to an Astro site with zero client JavaScript: email alerts, spam filtering and a thank-you page. Optional script for in-page confirmation.">
+<link rel="canonical" href="https://formwell.arvind.eu.org/guides/astro-contact-form">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Formwell">
+<meta property="og:title" content="Astro contact form for static sites — Formwell">
+<meta property="og:description" content="Add a contact form to an Astro site with zero client JavaScript: email alerts, spam filtering and a thank-you page. Optional script for in-page confirmation.">
+<meta property="og:url" content="https://formwell.arvind.eu.org/guides/astro-contact-form">
+<meta property="og:image" content="https://formwell.arvind.eu.org/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formwell: The form backend for static sites">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/boot.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://formwell.arvind.eu.org/#org","name":"Formwell","url":"https://formwell.arvind.eu.org/","logo":"https://formwell.arvind.eu.org/icon-512.png"},{"@type":"WebSite","@id":"https://formwell.arvind.eu.org/#site","name":"Formwell","url":"https://formwell.arvind.eu.org/","publisher":{"@id":"https://formwell.arvind.eu.org/#org"}},{"@type":"TechArticle","headline":"Astro contact form for static sites","proficiencyLevel":"Beginner","dependencies":"Astro 3 or newer"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"{{SITE_URL}}/guides/"},{"@type":"ListItem","position":2,"name":"Astro","item":"{{SITE_URL}}/guides/astro-contact-form"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Formwell home"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a></nav>
+    <div class="head-tools">
+      <button class="iconbtn hide-sm" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
+      <a class="btn ghost sm hide-sm" href="/app/#/login" data-session-link>Sign in</a>
+      <a class="btn glow sm" href="/app/#/signup" data-session-cta>Start free</a>
+      <details class="nav-menu">
+        <summary class="iconbtn" aria-label="Menu">☰</summary>
+        <div class="panel-menu"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a><a href="/app/#/login" data-session-link>Sign in</a><button class="btn ghost sm" type="button" data-theme-toggle>Switch theme</button></div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Astro</p>
+    <h1>An Astro contact form with zero client JavaScript</h1>
+    <p class="lede">Astro’s static output is fast because it ships no JavaScript by default. A form that posts to Formwell keeps it that way. Add a few lines of script only if you want in-page confirmation.</p>
+  </div>
+</section>
+<div class="wrap">
+  <article class="prose">
+    <h2 style="margin-top:0">1. Add the endpoint to your environment</h2>
+    <p><a href="/app/#/signup">Create a free form</a>, copy its endpoint and add it to <code>.env</code>:</p>
+<pre class="code">PUBLIC_FORMWELL_URL=https://formwell.arvind.eu.org/f/FORM_ID</pre>
+
+    <h2>2. Create the component</h2>
+    <p>Save as <code>src/components/ContactForm.astro</code>:</p>
+<pre class="code">---
+<span class="a">const</span> endpoint = import.meta.env.PUBLIC_FORMWELL_URL;
+<span class="a">const</span> thanks = <span class="a">new</span> URL(<span class="s">'/thanks/'</span>, Astro.site).href;
+---
+<span class="t">&lt;form</span> <span class="a">action</span>={endpoint} <span class="a">method</span>=<span class="s">"POST"</span> <span class="a">class</span>=<span class="s">"contact"</span><span class="t">&gt;</span>
+  <span class="t">&lt;label&gt;</span>Name <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">required</span> <span class="t">/&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>Email <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"email"</span> <span class="a">required</span> <span class="t">/&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>Message <span class="t">&lt;textarea</span> <span class="a">name</span>=<span class="s">"message"</span> <span class="a">required</span><span class="t">&gt;&lt;/textarea&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"hidden"</span> <span class="a">name</span>=<span class="s">"_next"</span> <span class="a">value</span>={thanks} <span class="t">/&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"_gotcha"</span> <span class="a">tabindex</span>=<span class="s">"-1"</span> <span class="a">autocomplete</span>=<span class="s">"off"</span> <span class="a">style</span>=<span class="s">"display:none"</span> <span class="t">/&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">type</span>=<span class="s">"submit"</span><span class="t">&gt;</span>Send<span class="t">&lt;/button&gt;</span>
+  <span class="t">&lt;p</span> <span class="a">role</span>=<span class="s">"status"</span><span class="t">&gt;&lt;/p&gt;</span>
+<span class="t">&lt;/form&gt;</span></pre>
+    <p>Set <code>site</code> in <code>astro.config.mjs</code> so <code>Astro.site</code> resolves, and create <code>src/pages/thanks.astro</code> with a short confirmation.</p>
+
+    <h2>3. Optional: confirm without a page change</h2>
+    <p>Append this to the component. Astro bundles and deduplicates it automatically.</p>
+<pre class="code"><span class="t">&lt;script&gt;</span>
+  <span class="a">for</span> (<span class="a">const</span> form <span class="a">of</span> document.querySelectorAll&lt;HTMLFormElement&gt;(<span class="s">'form.contact'</span>)) {
+    form.addEventListener(<span class="s">'submit'</span>, <span class="a">async</span> (event) =&gt; {
+      event.preventDefault();
+      <span class="a">const</span> status = form.querySelector(<span class="s">'[role=status]'</span>)!;
+      <span class="a">const</span> res = <span class="a">await</span> fetch(form.action, {
+        method: <span class="s">'POST'</span>, body: <span class="a">new</span> FormData(form), headers: { Accept: <span class="s">'application/json'</span> },
+      });
+      <span class="a">const</span> { ok, error } = <span class="a">await</span> res.json();
+      status.textContent = ok ? <span class="s">'Thanks! Message sent.'</span> : error.message;
+      <span class="a">if</span> (ok) form.reset();
+    });
+  }
+<span class="t">&lt;/script&gt;</span></pre>
+
+    <h2>4. Use it anywhere</h2>
+<pre class="code">---
+<span class="a">import</span> ContactForm <span class="a">from</span> <span class="s">'../components/ContactForm.astro'</span>;
+---
+<span class="t">&lt;ContactForm /&gt;</span></pre>
+    <p>It works in Markdown and MDX pages too, as long as the MDX integration is installed.</p>
+
+    <h2>Tips</h2>
+    <ul>
+      <li>Add your domain under <b>Allowed domains</b> so only your site can post to the form.</li>
+      <li>Deploying to Cloudflare Pages, Netlify or Vercel? Nothing changes: the form talks to Formwell directly.</li>
+      <li>Need the data elsewhere? Pro’s signed webhooks can forward every submission to Slack, Notion (via Zapier) or your own API.</li>
+    </ul>
+
+    <div class="next-cta"><div><h3>Keep Astro static</h3><p>Free for 100 submissions a month. No server, no adapters.</p></div><a class="btn glow" href="/app/#/signup" data-session-cta>Get your free endpoint</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+        <p class="muted" style="margin-top:12px;max-width:30ch">The form backend for static sites. Runs on Cloudflare’s global network.</p></div>
+      <div><h4>Product</h4><ul><li><a href="/#features">Features</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Docs</a></li><li><a href="/app/">Dashboard</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/guides/static-html-contact-form">Static HTML & GitHub Pages</a></li><li><a href="/guides/nextjs-contact-form">Next.js</a></li><li><a href="/guides/astro-contact-form">Astro</a></li><li><a href="/guides/hugo-contact-form">Hugo</a></li><li><a href="/guides/jekyll-contact-form">Jekyll</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Formwell</span><span>No tracking cookies. Visitor IPs are hashed, never stored.</span></div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

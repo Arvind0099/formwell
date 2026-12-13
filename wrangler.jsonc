@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "formwell",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-03",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/f/*", "/webhooks/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "formwell",
+      "database_id": "<your-d1-database-id>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": { "binding": "AI" },
+  // Daily maintenance runs from the first request each day. On Workers Paid (or with a spare cron slot)
+  // you can add  "triggers": { "crons": ["17 3 * * *"] }  to run it at a fixed time instead.
+  // To serve it from your own domain, add:
+  //   "routes": [{ "pattern": "forms.example.com", "custom_domain": true }],
+  // and set APP_URL below to the same origin.
+  "vars": { "APP_NAME": "Formwell" },
+  "observability": { "enabled": true }
+}

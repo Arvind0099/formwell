@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs — HTML forms, AJAX, webhooks &amp; API — Formwell</title>
+<meta name="description" content="Formwell documentation: connect an HTML form in one line, submit with fetch/AJAX, special fields, spam protection, redirects, signed webhooks, the REST API and limits.">
+<link rel="canonical" href="https://formwell.arvind.eu.org/docs">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Formwell">
+<meta property="og:title" content="Docs — HTML forms, AJAX, webhooks &amp; API — Formwell">
+<meta property="og:description" content="Formwell documentation: connect an HTML form in one line, submit with fetch/AJAX, special fields, spam protection, redirects, signed webhooks, the REST API and limits.">
+<meta property="og:url" content="https://formwell.arvind.eu.org/docs">
+<meta property="og:image" content="https://formwell.arvind.eu.org/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formwell: The form backend for static sites">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/boot.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://formwell.arvind.eu.org/#org","name":"Formwell","url":"https://formwell.arvind.eu.org/","logo":"https://formwell.arvind.eu.org/icon-512.png"},{"@type":"WebSite","@id":"https://formwell.arvind.eu.org/#site","name":"Formwell","url":"https://formwell.arvind.eu.org/","publisher":{"@id":"https://formwell.arvind.eu.org/#org"}},{"@type":"TechArticle","headline":"Formwell documentation","about":"Form backend for static websites","url":"{{SITE_URL}}/docs"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Formwell home"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs" aria-current="page">Docs</a><a href="/guides/">Guides</a></nav>
+    <div class="head-tools">
+      <button class="iconbtn hide-sm" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
+      <a class="btn ghost sm hide-sm" href="/app/#/login" data-session-link>Sign in</a>
+      <a class="btn glow sm" href="/app/#/signup" data-session-cta>Start free</a>
+      <details class="nav-menu">
+        <summary class="iconbtn" aria-label="Menu">☰</summary>
+        <div class="panel-menu"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs" aria-current="page">Docs</a><a href="/guides/">Guides</a><a href="/app/#/login" data-session-link>Sign in</a><button class="btn ghost sm" type="button" data-theme-toggle>Switch theme</button></div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / Docs</p>
+    <h1>Documentation</h1>
+    <p class="lede">Everything you need to connect a form, filter spam and move submissions into other tools.</p>
+  </div>
+</section>
+<div class="wrap doc">
+  <nav class="doc-nav" aria-label="On this page">
+    <a href="#quick-start">Quick start</a><a href="#html">HTML forms</a><a href="#ajax">AJAX / fetch</a><a href="#fields">Special fields</a>
+    <a href="#spam">Spam protection</a><a href="#redirects">Redirects</a><a href="#webhooks">Webhooks</a><a href="#api">REST API</a><a href="#limits">Limits &amp; errors</a>
+  </nav>
+  <article class="prose">
+    <h2 id="quick-start" style="margin-top:0">Quick start</h2>
+    <ol>
+      <li><a href="/app/#/signup">Create a free account</a> and click <b>New form</b>.</li>
+      <li>Copy the endpoint. It looks like <code>https://formwell.arvind.eu.org/f/FORM_ID</code>.</li>
+      <li>Set it as your form’s <code>action</code>, with <code>method="POST"</code>. Every input needs a <code>name</code>.</li>
+      <li>Confirm your email address in the dashboard so we can send you alerts.</li>
+    </ol>
+    <p>Prefer a walkthrough for your stack? See the <a href="/guides/">framework guides</a>.</p>
+
+    <h2 id="html">HTML forms</h2>
+<pre class="code"><span class="t">&lt;form</span> <span class="a">action</span>=<span class="s">"https://formwell.arvind.eu.org/f/FORM_ID"</span> <span class="a">method</span>=<span class="s">"POST"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">required</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"email"</span> <span class="a">required</span><span class="t">&gt;</span>
+  <span class="t">&lt;textarea</span> <span class="a">name</span>=<span class="s">"message"</span><span class="t">&gt;&lt;/textarea&gt;</span>
+  <span class="c">&lt;!-- honeypot: hidden from people, bots fill it in --&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"_gotcha"</span> <span class="a">tabindex</span>=<span class="s">"-1"</span> <span class="a">autocomplete</span>=<span class="s">"off"</span> <span class="a">style</span>=<span class="s">"display:none"</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">type</span>=<span class="s">"submit"</span><span class="t">&gt;</span>Send<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></pre>
+    <p>We accept <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> and <code>application/json</code>. Fields that share a name (like checkboxes) are joined with commas. File inputs are recorded by file name only; the file itself is not stored.</p>
+
+    <h2 id="ajax">AJAX / fetch</h2>
+    <p>Send JSON, or set <code>Accept: application/json</code>, and you’ll get JSON back instead of a redirect. CORS is enabled for every origin your form allows.</p>
+<pre class="code"><span class="a">const</span> res = <span class="a">await</span> fetch(<span class="s">'https://formwell.arvind.eu.org/f/FORM_ID'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+  body: JSON.stringify({ email, message }),
+});
+<span class="a">const</span> { ok, data, error } = <span class="a">await</span> res.json();
+<span class="c">// ok: true  → data = { id: "sub_…", redirect: "…" }
+// ok: false → error = { code: "rate_limited", message: "…" }</span></pre>
+    <h3>React</h3>
+<pre class="code"><span class="a">async function</span> onSubmit(e) {
+  e.preventDefault();
+  <span class="a">const</span> body = <span class="a">new</span> FormData(e.currentTarget);
+  <span class="a">const</span> res = <span class="a">await</span> fetch(ENDPOINT, { method: <span class="s">'POST'</span>, body, headers: { Accept: <span class="s">'application/json'</span> } });
+  setStatus((<span class="a">await</span> res.json()).ok ? <span class="s">'sent'</span> : <span class="s">'error'</span>);
+}</pre>
+
+    <h2 id="fields">Special fields</h2>
+    <p>Fields whose names start with an underscore control behaviour and are not stored.</p>
+    <table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><code>_next</code></td><td>Where to send the visitor afterwards. It must be on the same site that posted the form, or on one of the form’s allowed domains. Anything else is ignored, so your endpoint can’t be used as an open redirect.</td></tr>
+      <tr><td><code>_subject</code></td><td>Subject line of the alert email.</td></tr>
+      <tr><td><code>_gotcha</code></td><td>Honeypot. If a bot fills it in, we answer “success” and store nothing.</td></tr>
+      <tr><td><code>cf-turnstile-response</code></td><td>Added automatically by the Turnstile widget and checked when Turnstile is enabled on the form.</td></tr>
+    </tbody></table>
+    <p>If the submission has an <code>email</code> field, alert emails set it as <b>Reply-To</b>, so you can answer with one click.</p>
+
+    <h2 id="spam">Spam protection</h2>
+    <ul>
+      <li><b>Every plan:</b> honeypot, link-flood detection, spam-phrase rules and per-visitor rate limits.</li>
+      <li><b>Domain lock:</b> list your domains (e.g. <code>example.com, *.example.com</code>) under Form settings. Ports are ignored, so <code>localhost</code> also covers <code>localhost:4000</code>. Browser posts from other sites are refused. It is a spam control, not authentication: scripts can fake the headers it checks.</li>
+      <li><b>AI filter (Pro, Business):</b> switch it on in Form settings. Messages the rules pass are classified by a language model running on Cloudflare Workers AI.</li>
+      <li><b>Cloudflare Turnstile:</b> create a widget in your Cloudflare dashboard, add its <i>site key</i> to your page, and paste its <i>secret key</i> into Form settings.</li>
+    </ul>
+    <p>Flagged submissions go to the <b>Spam</b> folder, don’t trigger alerts and don’t count toward your monthly limit.</p>
+
+    <h2 id="redirects">Redirects</h2>
+    <p>After a normal (non-AJAX) post, visitors go to the first of these that applies:</p>
+    <ol><li>A valid <code>_next</code> field.</li><li>The form’s <b>Redirect URL</b> setting.</li><li>Our hosted thank-you page.</li></ol>
+
+    <h2 id="webhooks">Webhooks <span class="pill brand">Pro</span></h2>
+    <p>Add an HTTPS URL in the form’s Integrations tab. For each accepted (non-spam) submission we send:</p>
+<pre class="code">POST /your-endpoint
+<span class="a">Content-Type</span>: application/json
+<span class="a">X-Formwell-Event</span>: submission.created
+<span class="a">X-Formwell-Signature</span>: t=1765270000,v1=5f2b…
+
+{
+  <span class="s">"event"</span>: <span class="s">"submission.created"</span>,
+  <span class="s">"form"</span>: { <span class="s">"id"</span>: <span class="s">"k3J9xQ2mPa"</span>, <span class="s">"name"</span>: <span class="s">"Contact"</span> },
+  <span class="s">"submission"</span>: { <span class="s">"id"</span>: <span class="s">"sub_…"</span>, <span class="s">"data"</span>: { <span class="s">"email"</span>: <span class="s">"…"</span> }, <span class="s">"createdAt"</span>: 1765270000000 }
+}</pre>
+    <p>Failed deliveries (network errors, 408, 429, 5xx) are retried up to 3 times. The result appears on each submission in the dashboard.</p>
+    <h3>Verifying the signature (Node.js)</h3>
+<pre class="code"><span class="a">import</span> crypto <span class="a">from</span> <span class="s">'node:crypto'</span>;
+
+<span class="a">export function</span> verify(rawBody, header, secret, toleranceSec = 300) {
+  <span class="a">const</span> parts = Object.fromEntries(header.split(<span class="s">','</span>).map((p) =&gt; p.split(<span class="s">'='</span>)));
+  <span class="a">if</span> (Math.abs(Date.now() / 1000 - Number(parts.t)) &gt; toleranceSec) <span class="a">return false</span>;
+  <span class="a">const</span> expected = crypto.createHmac(<span class="s">'sha256'</span>, secret).update(`${parts.t}.${rawBody}`).digest(<span class="s">'hex'</span>);
+  <span class="a">return</span> crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1 ?? <span class="s">''</span>));
+}</pre>
+
+    <h2 id="api">REST API <span class="pill brand">Business</span></h2>
+    <p>Create a key under <b>Account → API keys</b> and send it as a Bearer token. Keys are shown once, so store them somewhere safe.</p>
+<pre class="code">curl https://formwell.arvind.eu.org/api/v1/forms \
+  -H <span class="s">"Authorization: Bearer fw_live_…"</span>
+
+curl <span class="s">"https://formwell.arvind.eu.org/api/v1/forms/FORM_ID/submissions?limit=50&amp;spam=0"</span> \
+  -H <span class="s">"Authorization: Bearer fw_live_…"</span></pre>
+    <table><thead><tr><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>GET /api/v1/forms</code></td><td>Lists your forms.</td></tr>
+      <tr><td><code>GET /api/v1/forms/:id/submissions</code></td><td>Newest first. Query: <code>limit</code> (1–100), <code>cursor</code> (from <code>nextCursor</code>), <code>spam=1</code>, <code>q</code> (search).</td></tr>
+    </tbody></table>
+    <p>Every response uses the envelope <code>{ "ok": true, "data": …, "error": null }</code>.</p>
+
+    <h2 id="limits">Limits &amp; errors</h2>
+    <table><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody>
+      <tr><td>Submission size</td><td>64 KB, up to 100 fields, 10,000 characters per value</td></tr>
+      <tr><td>Per visitor</td><td>10 submissions per minute per form</td></tr>
+      <tr><td>Per form</td><td>120 submissions per minute</td></tr>
+      <tr><td>Alert emails</td><td>Up to 60 per form per hour (all submissions are still stored)</td></tr>
+      <tr><td>Monthly submissions</td><td>Free 100 · Pro 2,000 · Business 20,000 (spam excluded)</td></tr>
+    </tbody></table>
+    <table><thead><tr><th>Error code</th><th>HTTP</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><code>form_not_found</code></td><td>404</td><td>Unknown or disabled form.</td></tr>
+      <tr><td><code>origin_not_allowed</code></td><td>403</td><td>The posting site isn’t on the form’s allowed-domain list.</td></tr>
+      <tr><td><code>captcha_failed</code></td><td>403</td><td>The Turnstile token was missing or invalid.</td></tr>
+      <tr><td><code>rate_limited</code></td><td>429</td><td>Too many posts in a minute.</td></tr>
+      <tr><td><code>quota_exceeded</code></td><td>429</td><td>The form owner’s monthly limit is used up.</td></tr>
+      <tr><td><code>too_large</code> / <code>too_many_fields</code></td><td>413</td><td>Over the size limits.</td></tr>
+      <tr><td><code>empty</code> / <code>invalid_json</code></td><td>400</td><td>Nothing to store, or a malformed body.</td></tr>
+    </tbody></table>
+    <div class="callout">Stuck? Every error response includes a human-readable <code>message</code> alongside the <code>code</code> above, and the dashboard’s Setup tab can send a test submission to check your form end to end.</div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+        <p class="muted" style="margin-top:12px;max-width:30ch">The form backend for static sites. Runs on Cloudflare’s global network.</p></div>
+      <div><h4>Product</h4><ul><li><a href="/#features">Features</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Docs</a></li><li><a href="/app/">Dashboard</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/guides/static-html-contact-form">Static HTML & GitHub Pages</a></li><li><a href="/guides/nextjs-contact-form">Next.js</a></li><li><a href="/guides/astro-contact-form">Astro</a></li><li><a href="/guides/hugo-contact-form">Hugo</a></li><li><a href="/guides/jekyll-contact-form">Jekyll</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Formwell</span><span>No tracking cookies. Visitor IPs are hashed, never stored.</span></div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

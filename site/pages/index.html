@@ -1,0 +1,182 @@
+<!--meta
+{
+  "title": "Formwell — Form backend for static sites",
+  "ogTitle": "Formwell — your forms, delivered",
+  "description": "Point any HTML form at one URL. Formwell emails you every submission, blocks spam with AI, keeps a searchable inbox and sends signed webhooks. Free for 100 submissions a month, no server needed.",
+  "path": "/",
+  "priority": 1.0,
+  "jsonLd": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Formwell",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "description": "Form backend for static websites: email notifications, AI spam filtering, a submissions dashboard, CSV/JSON export, signed webhooks and a REST API.",
+      "url": "{{SITE_URL}}/",
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "9", "priceCurrency": "USD", "billingDuration": "P1M" } },
+        { "@type": "Offer", "name": "Business", "price": "29", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "29", "priceCurrency": "USD", "billingDuration": "P1M" } }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Do I need a server or any backend code?", "acceptedAnswer": { "@type": "Answer", "text": "No. Set your form's action attribute to your Formwell endpoint URL and submissions are received, stored and forwarded for you. It works on any static host: GitHub Pages, Netlify, Cloudflare Pages, Vercel or plain HTML." } },
+        { "@type": "Question", "name": "How does Formwell stop spam?", "acceptedAnswer": { "@type": "Answer", "text": "Every plan includes a honeypot field, link-flood and spam-phrase rules, per-visitor rate limits and an optional domain lock. Pro and Business add an AI classifier, and any plan can enable Cloudflare Turnstile. Spam never counts toward your monthly limit." } },
+        { "@type": "Question", "name": "What happens when I reach my monthly limit?", "acceptedAnswer": { "@type": "Answer", "text": "New submissions are refused with a clear message until the next calendar month or until you upgrade. Everything already received stays in your inbox." } },
+        { "@type": "Question", "name": "Can I use it with React, Next.js, Astro or Hugo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use a plain form post or send JSON with fetch from any framework. Our guides cover static HTML, Next.js, Astro, Hugo and Jekyll step by step." } },
+        { "@type": "Question", "name": "Where is my data stored and can I export it?", "acceptedAnswer": { "@type": "Answer", "text": "Submissions are stored on Cloudflare's infrastructure. You can export any form to CSV or JSON at any time, download all of your account data, and delete your account and data from the dashboard." } },
+        { "@type": "Question", "name": "Can I cancel any time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paid plans are monthly with no contract. Cancel from the billing portal and your plan stays active until the end of the period you paid for." } }
+      ]
+    }
+  ]
+}
+-->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Form backend for static sites</p>
+      <h1>Your forms, <em>delivered.</em></h1>
+      <p class="lede">Point any HTML form at one URL. Formwell emails you every message, filters out the spam and keeps a searchable inbox. No server, no plugins, no code to maintain.</p>
+      <div class="cta-row">
+        <a class="btn glow lg" href="/app/#/signup" data-session-cta>Get your free endpoint</a>
+        <a class="btn ghost lg" href="/docs">Read the docs</a>
+      </div>
+      <ul class="reassure"><li>Free for 100 submissions a month</li><li>No card required</li><li>Set up in two minutes</li></ul>
+    </div>
+
+    <div class="demo" aria-label="Example: a form posting to Formwell, and the submissions inbox">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span>contact.html</span></div>
+<pre class="code"><span class="t">&lt;form</span> <span class="a">action</span>=<span class="s">"https://{{SITE_HOST}}/f/k3J9xQ"</span>
+      <span class="a">method</span>=<span class="s">"POST"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"email"</span><span class="t">&gt;</span>
+  <span class="t">&lt;textarea</span> <span class="a">name</span>=<span class="s">"message"</span><span class="t">&gt;&lt;/textarea&gt;</span>
+  <span class="t">&lt;button&gt;</span>Send<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></pre>
+      </div>
+      <div class="win inbox">
+        <div class="win-bar"><span>Inbox · Contact page</span></div>
+        <div class="row"><span class="av">MR</span><span><b>maya@studio.co</b><span class="msg">Loved the portfolio. Are you free for a call next week?</span></span><span class="pill good">New</span></div>
+        <div class="row"><span class="av">JT</span><span><b>james@northwind.io</b><span class="msg">Quote request for a 5-page site with a blog</span></span><span class="small muted">2h</span></div>
+        <div class="row spam"><span class="av">!</span><span><b>seo-deals@spam.biz</b><span class="msg">Rank #1 on Google today! Click here →</span></span><span class="pill bad">Spam</span></div>
+      </div>
+      <div class="toast-mail" aria-hidden="true"><span class="ic">✉</span><span><b>New submission</b><br><span class="muted">Contact page · just now</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="works" aria-label="Works with">
+  <div class="wrap"><span class="lab">Works with any site:</span><span>HTML</span><span>Next.js</span><span>Astro</span><span>Hugo</span><span>Jekyll</span><span>Eleventy</span><span>Gatsby</span><span>SvelteKit</span><span>GitHub Pages</span><span>Netlify</span><span>Framer</span></div>
+</div>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>From form to inbox in three steps</h2>
+      <p>Keep your static site static. Formwell is the only backend your forms need.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Create a form</h3><p>Sign up free and click New form. You get a private endpoint URL straight away.</p></li>
+      <li><h3>Paste the URL</h3><p>Set it as your form’s <code>action</code>. Plain HTML, AJAX or any framework works.</p></li>
+      <li><h3>Get submissions</h3><p>Each message lands in your inbox and your email. Spam is filtered out automatically.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Everything a form needs, nothing it doesn’t</h2>
+      <p>The parts every site rebuilds badly: storage, alerts, spam and integrations. Done once, done properly.</p>
+    </div>
+    <div class="features">
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Email alerts</h3><p>Every submission is emailed to you, with Reply-To set to the sender so you answer in one click.</p></article>
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>AI spam filtering</h3><p>Honeypots, rate limits and rules on every plan, plus an AI classifier and Cloudflare Turnstile when you need them.</p></article>
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/><path d="m7 12 3-3 2 2 4-4"/></svg></div><h3>Searchable dashboard</h3><p>Search, review and bulk-manage submissions. See daily volume and catch what the filters flagged.</p></article>
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>Signed webhooks</h3><p>Send submissions to Slack, Zapier, Make, n8n or your API, signed with HMAC and retried on failure.</p></article>
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>CSV &amp; JSON export</h3><p>Download any form whenever you like, spreadsheet-safe. Your data is never locked in.</p></article>
+      <article class="feature"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></div><h3>Fast and private</h3><p>Runs at the edge on Cloudflare in 300+ cities. Visitor IPs are hashed, and there are no tracking cookies.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Developer friendly</p>
+      <h2>Plain HTML or JSON. Your choice.</h2>
+      <p class="muted">A classic form post redirects visitors to your thank-you page. Send <code>Accept: application/json</code> and you get a clean JSON response for your own UI.</p>
+      <ul class="checks">
+        <li>CORS-ready for AJAX from any framework</li>
+        <li>Lock a form to your own domains</li>
+        <li>REST API and API keys on Business</li>
+        <li>Open-redirect-safe <code>_next</code> handling</li>
+      </ul>
+    </div>
+<pre class="code"><span class="a">const</span> res = <span class="a">await</span> fetch(<span class="s">'https://{{SITE_HOST}}/f/k3J9xQ'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: { Accept: <span class="s">'application/json'</span> },
+  body: <span class="a">new</span> FormData(form),
+});
+
+<span class="a">const</span> { ok, error } = <span class="a">await</span> res.json();
+<span class="c">// ok: true  → show your success message
+// ok: false → error.message explains why</span></pre>
+  </div>
+</section>
+
+<section class="section alt" id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Simple pricing that grows with you</h2>
+      <p>Start free. Upgrade when your forms get busy. Spam never counts toward your limit.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price">
+        <h3>Free</h3><p class="for">For personal sites and side projects</p>
+        <div class="amount">$0<small> /month</small></div>
+        <ul><li>100 submissions / month</li><li>3 forms</li><li>30 days of history</li><li>Email alerts &amp; CSV/JSON export</li><li>Honeypot, rules and rate limits</li></ul>
+        <a class="btn ghost" href="/app/#/signup">Start free</a>
+      </article>
+      <article class="price featured">
+        <span class="pill good tag">Most popular</span>
+        <h3>Pro</h3><p class="for">For freelancers and growing businesses</p>
+        <div class="amount">$9<small> /month</small></div>
+        <ul><li>2,000 submissions / month</li><li>Unlimited forms</li><li>1 year of history</li><li>AI spam filter</li><li>Signed webhooks</li></ul>
+        <a class="btn glow" href="/app/#/signup">Start with Pro</a>
+      </article>
+      <article class="price">
+        <h3>Business</h3><p class="for">For agencies and high-traffic sites</p>
+        <div class="amount">$29<small> /month</small></div>
+        <ul><li>20,000 submissions / month</li><li>Unlimited forms</li><li>Unlimited history</li><li>REST API &amp; API keys</li><li>Everything in Pro</li></ul>
+        <a class="btn ghost" href="/app/#/signup">Start with Business</a>
+      </article>
+    </div>
+    <p class="small muted" style="text-align:center;margin-top:20px">Prices in USD. Taxes handled by our merchant of record. <a href="/pricing">Compare every feature →</a></p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center"><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>Do I need a server or any backend code?</summary><p>No. Set your form’s <code>action</code> attribute to your Formwell endpoint and submissions are received, stored and forwarded for you. It works on any static host: GitHub Pages, Netlify, Cloudflare Pages, Vercel or plain HTML.</p></details>
+      <details><summary>How does Formwell stop spam?</summary><p>Every plan includes a honeypot field, link-flood and spam-phrase rules, per-visitor rate limits and an optional domain lock. Pro and Business add an AI classifier, and any plan can enable Cloudflare Turnstile. Spam never counts toward your monthly limit.</p></details>
+      <details><summary>What happens when I reach my monthly limit?</summary><p>New submissions are refused with a clear message until the next calendar month or until you upgrade. Everything already received stays in your inbox.</p></details>
+      <details><summary>Can I use it with React, Next.js, Astro or Hugo?</summary><p>Yes. Use a plain form post or send JSON with <code>fetch</code> from any framework. Our <a href="/guides/">guides</a> cover static HTML, Next.js, Astro, Hugo and Jekyll step by step.</p></details>
+      <details><summary>Where is my data stored and can I export it?</summary><p>Submissions are stored on Cloudflare’s infrastructure. You can export any form to CSV or JSON at any time, download all of your account data, and delete your account and data from the dashboard.</p></details>
+      <details><summary>Can I cancel any time?</summary><p>Yes. Paid plans are monthly with no contract. Cancel from the billing portal and your plan stays active until the end of the period you paid for.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Your next message is one URL away.</h2><p>Create a free form endpoint in under two minutes. No card, no server.</p></div>
+      <a class="btn glow lg" href="/app/#/signup" data-session-cta>Get your free endpoint</a>
+    </div>
+  </div>
+</section>

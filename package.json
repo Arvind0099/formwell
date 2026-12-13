@@ -1,0 +1,30 @@
+{
+  "name": "formwell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Formwell: form backend for static sites, on Cloudflare Workers + D1 + Workers AI",
+  "scripts": {
+    "dev": "npm run build:site && wrangler dev",
+    "build:site": "node scripts/build-site.mjs",
+    "build:images": "node scripts/render-images.mjs",
+    "deploy": "npm run build:site && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply formwell --local",
+    "db:migrate:remote": "wrangler d1 migrations apply formwell --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "hono": "^4.13.24",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@vitest/coverage-istanbul": "~4.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "~4.1.0",
+    "wrangler": "^4.86.0"
+  }
+}

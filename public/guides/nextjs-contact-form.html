@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next.js contact form without an API route — Formwell</title>
+<meta name="description" content="Build a Next.js contact form with email notifications and spam protection, without writing an API route. Works with the App Router and static export.">
+<link rel="canonical" href="https://formwell.arvind.eu.org/guides/nextjs-contact-form">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Formwell">
+<meta property="og:title" content="Next.js contact form without an API route — Formwell">
+<meta property="og:description" content="Build a Next.js contact form with email notifications and spam protection, without writing an API route. Works with the App Router and static export.">
+<meta property="og:url" content="https://formwell.arvind.eu.org/guides/nextjs-contact-form">
+<meta property="og:image" content="https://formwell.arvind.eu.org/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formwell: The form backend for static sites">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/boot.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://formwell.arvind.eu.org/#org","name":"Formwell","url":"https://formwell.arvind.eu.org/","logo":"https://formwell.arvind.eu.org/icon-512.png"},{"@type":"WebSite","@id":"https://formwell.arvind.eu.org/#site","name":"Formwell","url":"https://formwell.arvind.eu.org/","publisher":{"@id":"https://formwell.arvind.eu.org/#org"}},{"@type":"TechArticle","headline":"Next.js contact form without an API route","proficiencyLevel":"Beginner","dependencies":"Next.js 13 or newer"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"{{SITE_URL}}/guides/"},{"@type":"ListItem","position":2,"name":"Next.js","item":"{{SITE_URL}}/guides/nextjs-contact-form"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Formwell home"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a></nav>
+    <div class="head-tools">
+      <button class="iconbtn hide-sm" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
+      <a class="btn ghost sm hide-sm" href="/app/#/login" data-session-link>Sign in</a>
+      <a class="btn glow sm" href="/app/#/signup" data-session-cta>Start free</a>
+      <details class="nav-menu">
+        <summary class="iconbtn" aria-label="Menu">☰</summary>
+        <div class="panel-menu"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a><a href="/app/#/login" data-session-link>Sign in</a><button class="btn ghost sm" type="button" data-theme-toggle>Switch theme</button></div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Next.js</p>
+    <h1>A Next.js contact form without an API route</h1>
+    <p class="lede">You could write a route handler, wire up an email provider and build spam checks. Or you can post straight to Formwell from the browser and keep your app fully static, including <code>output: 'export'</code> builds.</p>
+  </div>
+</section>
+<div class="wrap">
+  <article class="prose">
+    <h2 style="margin-top:0">1. Get an endpoint and store it</h2>
+    <p><a href="/app/#/signup">Create a free form</a> and copy its endpoint. Add it to <code>.env.local</code>. It’s safe to expose: the endpoint only accepts submissions, it can’t read them.</p>
+<pre class="code">NEXT_PUBLIC_FORMWELL_URL=https://formwell.arvind.eu.org/f/FORM_ID</pre>
+
+    <h2>2. Create the component</h2>
+    <p>Save this as <code>app/contact/ContactForm.tsx</code>. It sends JSON, so Formwell answers with JSON instead of a redirect.</p>
+<pre class="code"><span class="s">'use client'</span>;
+<span class="a">import</span> { useState, <span class="a">type</span> FormEvent } <span class="a">from</span> <span class="s">'react'</span>;
+
+<span class="a">type</span> Status = { kind: <span class="s">'idle'</span> | <span class="s">'sending'</span> | <span class="s">'sent'</span> } | { kind: <span class="s">'error'</span>; message: string };
+
+<span class="a">export default function</span> ContactForm() {
+  <span class="a">const</span> [status, setStatus] = useState&lt;Status&gt;({ kind: <span class="s">'idle'</span> });
+
+  <span class="a">async function</span> onSubmit(event: FormEvent&lt;HTMLFormElement&gt;) {
+    event.preventDefault();
+    <span class="a">const</span> form = event.currentTarget;
+    setStatus({ kind: <span class="s">'sending'</span> });
+    <span class="a">try</span> {
+      <span class="a">const</span> res = <span class="a">await</span> fetch(process.env.NEXT_PUBLIC_FORMWELL_URL!, {
+        method: <span class="s">'POST'</span>,
+        headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+        body: JSON.stringify(Object.fromEntries(<span class="a">new</span> FormData(form))),
+      });
+      <span class="a">const</span> body = <span class="a">await</span> res.json();
+      <span class="a">if</span> (!body.ok) <span class="a">throw new</span> Error(body.error?.message ?? <span class="s">'Something went wrong.'</span>);
+      form.reset();
+      setStatus({ kind: <span class="s">'sent'</span> });
+    } <span class="a">catch</span> (err) {
+      setStatus({ kind: <span class="s">'error'</span>, message: (err <span class="a">as</span> Error).message });
+    }
+  }
+
+  <span class="a">return</span> (
+    &lt;form onSubmit={onSubmit}&gt;
+      &lt;input name=<span class="s">"name"</span> placeholder=<span class="s">"Your name"</span> required /&gt;
+      &lt;input name=<span class="s">"email"</span> type=<span class="s">"email"</span> placeholder=<span class="s">"you@example.com"</span> required /&gt;
+      &lt;textarea name=<span class="s">"message"</span> required /&gt;
+      &lt;input name=<span class="s">"_gotcha"</span> tabIndex={-1} autoComplete=<span class="s">"off"</span> style={{ display: <span class="s">'none'</span> }} /&gt;
+      &lt;button disabled={status.kind === <span class="s">'sending'</span>}&gt;
+        {status.kind === <span class="s">'sending'</span> ? <span class="s">'Sending…'</span> : <span class="s">'Send'</span>}
+      &lt;/button&gt;
+      &lt;p role=<span class="s">"status"</span>&gt;
+        {status.kind === <span class="s">'sent'</span> &amp;&amp; <span class="s">'Thanks! We’ll be in touch.'</span>}
+        {status.kind === <span class="s">'error'</span> &amp;&amp; status.message}
+      &lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</pre>
+
+    <h2>3. Use it on a page</h2>
+<pre class="code"><span class="c">// app/contact/page.tsx</span>
+<span class="a">import</span> ContactForm <span class="a">from</span> <span class="s">'./ContactForm'</span>;
+
+<span class="a">export const</span> metadata = { title: <span class="s">'Contact'</span> };
+
+<span class="a">export default function</span> ContactPage() {
+  <span class="a">return</span> &lt;main&gt;&lt;h1&gt;Get in touch&lt;/h1&gt;&lt;ContactForm /&gt;&lt;/main&gt;;
+}</pre>
+    <p>The page itself stays a Server Component. Only the form ships JavaScript.</p>
+
+    <h2>4. Protect it</h2>
+    <ul>
+      <li>Add your production domain (and your Vercel preview domain pattern, like <code>*.vercel.app</code>, if you test there) under <b>Allowed domains</b> in the form settings.</li>
+      <li>Error messages from Formwell are written for visitors, so it’s safe to show <code>error.message</code> as-is: “Too many submissions. Please wait a minute and try again.”</li>
+      <li>Switch on the AI spam filter (Pro) for contact forms that attract SEO spam.</li>
+    </ul>
+
+    <h2>Using the Pages Router?</h2>
+    <p>The component works unchanged: drop the <code>'use client'</code> line and import it into any page under <code>pages/</code>.</p>
+
+    <div class="next-cta"><div><h3>Ship your contact page today</h3><p>Free for 100 submissions a month. No API route required.</p></div><a class="btn glow" href="/app/#/signup" data-session-cta>Get your free endpoint</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+        <p class="muted" style="margin-top:12px;max-width:30ch">The form backend for static sites. Runs on Cloudflare’s global network.</p></div>
+      <div><h4>Product</h4><ul><li><a href="/#features">Features</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Docs</a></li><li><a href="/app/">Dashboard</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/guides/static-html-contact-form">Static HTML & GitHub Pages</a></li><li><a href="/guides/nextjs-contact-form">Next.js</a></li><li><a href="/guides/astro-contact-form">Astro</a></li><li><a href="/guides/hugo-contact-form">Hugo</a></li><li><a href="/guides/jekyll-contact-form">Jekyll</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Formwell</span><span>No tracking cookies. Visitor IPs are hashed, never stored.</span></div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

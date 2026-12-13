@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /api/
+Disallow: /f/
+Disallow: /thanks
+
+Sitemap: https://formwell.arvind.eu.org/sitemap.xml

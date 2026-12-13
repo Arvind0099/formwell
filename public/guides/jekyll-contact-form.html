@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jekyll contact form for GitHub Pages — Formwell</title>
+<meta name="description" content="Add a contact form to a Jekyll site on GitHub Pages using an include and _config.yml. Email alerts and spam filtering with no server or plugins.">
+<link rel="canonical" href="https://formwell.arvind.eu.org/guides/jekyll-contact-form">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Formwell">
+<meta property="og:title" content="Jekyll contact form for GitHub Pages — Formwell">
+<meta property="og:description" content="Add a contact form to a Jekyll site on GitHub Pages using an include and _config.yml. Email alerts and spam filtering with no server or plugins.">
+<meta property="og:url" content="https://formwell.arvind.eu.org/guides/jekyll-contact-form">
+<meta property="og:image" content="https://formwell.arvind.eu.org/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formwell: The form backend for static sites">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/boot.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://formwell.arvind.eu.org/#org","name":"Formwell","url":"https://formwell.arvind.eu.org/","logo":"https://formwell.arvind.eu.org/icon-512.png"},{"@type":"WebSite","@id":"https://formwell.arvind.eu.org/#site","name":"Formwell","url":"https://formwell.arvind.eu.org/","publisher":{"@id":"https://formwell.arvind.eu.org/#org"}},{"@type":"TechArticle","headline":"Jekyll contact form for GitHub Pages","proficiencyLevel":"Beginner","dependencies":"Jekyll 3.9 or newer"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"{{SITE_URL}}/guides/"},{"@type":"ListItem","position":2,"name":"Jekyll","item":"{{SITE_URL}}/guides/jekyll-contact-form"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Formwell home"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+    <nav class="site-nav" aria-label="Main"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a></nav>
+    <div class="head-tools">
+      <button class="iconbtn hide-sm" type="button" data-theme-toggle aria-label="Switch light or dark theme">◐</button>
+      <a class="btn ghost sm hide-sm" href="/app/#/login" data-session-link>Sign in</a>
+      <a class="btn glow sm" href="/app/#/signup" data-session-cta>Start free</a>
+      <details class="nav-menu">
+        <summary class="iconbtn" aria-label="Menu">☰</summary>
+        <div class="panel-menu"><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/guides/" aria-current="page">Guides</a><a href="/app/#/login" data-session-link>Sign in</a><button class="btn ghost sm" type="button" data-theme-toggle>Switch theme</button></div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Jekyll</p>
+    <h1>A Jekyll contact form that works on GitHub Pages</h1>
+    <p class="lede">GitHub Pages builds Jekyll for free but only allows a fixed set of plugins and can’t process form posts. An include plus one line in <code>_config.yml</code> gives every page a working form.</p>
+  </div>
+</section>
+<div class="wrap">
+  <article class="prose">
+    <h2 style="margin-top:0">1. Add the endpoint to <code>_config.yml</code></h2>
+    <p><a href="/app/#/signup">Create a free form</a> and copy its endpoint:</p>
+<pre class="code">formwell_endpoint: <span class="s">"https://formwell.arvind.eu.org/f/FORM_ID"</span></pre>
+    <p>Make sure <code>url</code> is set too (for example <code>https://you.github.io</code>), so absolute links work.</p>
+
+    <h2>2. Create the include</h2>
+    <p>Save as <code>_includes/contact-form.html</code>:</p>
+<pre class="code"><span class="t">&lt;form</span> <span class="a">action</span>=<span class="s">"{{ site.formwell_endpoint }}"</span> <span class="a">method</span>=<span class="s">"POST"</span><span class="t">&gt;</span>
+  <span class="t">&lt;label&gt;</span>Name <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">required</span><span class="t">&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>Email <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"email"</span> <span class="a">required</span><span class="t">&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>Message <span class="t">&lt;textarea</span> <span class="a">name</span>=<span class="s">"message"</span> <span class="a">required</span><span class="t">&gt;&lt;/textarea&gt;&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"hidden"</span> <span class="a">name</span>=<span class="s">"_subject"</span> <span class="a">value</span>=<span class="s">"New message from {{ site.title }}"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"hidden"</span> <span class="a">name</span>=<span class="s">"_next"</span> <span class="a">value</span>=<span class="s">"{{ '/thanks/' | absolute_url }}"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">name</span>=<span class="s">"_gotcha"</span> <span class="a">tabindex</span>=<span class="s">"-1"</span> <span class="a">autocomplete</span>=<span class="s">"off"</span> <span class="a">style</span>=<span class="s">"display:none"</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">type</span>=<span class="s">"submit"</span><span class="t">&gt;</span>Send<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></pre>
+
+    <h2>3. Use it on a page</h2>
+    <p>Create <code>contact.md</code>:</p>
+<pre class="code">---
+layout: page
+title: Contact
+permalink: /contact/
+---
+Questions, ideas or work enquiries: send a message below.
+
+{% include contact-form.html %}</pre>
+    <p>Then add <code>thanks.md</code> with <code>permalink: /thanks/</code> and a short confirmation message.</p>
+
+    <h2>4. Push and test</h2>
+    <p>Commit and push. Once GitHub Pages finishes building, submit the form on the live site. The message appears in your Formwell inbox and, once your address is confirmed, in your email.</p>
+
+    <h2>Tips</h2>
+    <ul>
+      <li>Add <code>you.github.io</code> (or your custom domain) under <b>Allowed domains</b> so other sites can’t post to your form.</li>
+      <li><code>jekyll serve</code> runs on <code>localhost:4000</code>; add <code>localhost</code> to allowed domains while testing locally.</li>
+      <li>Export submissions to CSV at any time. It opens cleanly in Excel and Google Sheets.</li>
+    </ul>
+
+    <div class="next-cta"><div><h3>Give your Jekyll site a real contact form</h3><p>Free for 100 submissions a month. No plugins required.</p></div><a class="btn glow" href="/app/#/signup" data-session-cta>Get your free endpoint</a></div>
+  </article>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Form<b>well</b></span></a>
+        <p class="muted" style="margin-top:12px;max-width:30ch">The form backend for static sites. Runs on Cloudflare’s global network.</p></div>
+      <div><h4>Product</h4><ul><li><a href="/#features">Features</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Docs</a></li><li><a href="/app/">Dashboard</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/guides/static-html-contact-form">Static HTML & GitHub Pages</a></li><li><a href="/guides/nextjs-contact-form">Next.js</a></li><li><a href="/guides/astro-contact-form">Astro</a></li><li><a href="/guides/hugo-contact-form">Hugo</a></li><li><a href="/guides/jekyll-contact-form">Jekyll</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Formwell</span><span>No tracking cookies. Visitor IPs are hashed, never stored.</span></div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
